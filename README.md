@@ -18,6 +18,19 @@ cd dnd-quest
 
 Open daarna <http://127.0.0.1:5057>.
 
+Er is geen build- of compileerstap: de app is pure Python. Handmatig
+installeren en starten kan zo:
+
+```bash
+# installeren (eenmalig)
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+
+# starten
+python3 app.py
+```
+
 `start.sh` gebruikt de systeem-Python als Flask en PyYAML al aanwezig zijn.
 Anders maakt het script automatisch een virtuele omgeving in `.venv` en
 installeert `requirements.txt`. Handmatig kan ook:
