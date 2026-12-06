@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Runtime data (SQLite database, uploads)
+data/
+uploads/*
+!uploads/.gitkeep
+
+# Logs en OS-bestanden
+*.log
+.DS_Store
+
+# Secrets
+.env
+.env.*

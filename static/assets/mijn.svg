@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="De ingang van een oude mijn tussen zwarte rotsen">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131d24"/>
+      <stop offset="0.55" stop-color="#232c2a"/>
+      <stop offset="1" stop-color="#0c100d"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a332f"/>
+      <stop offset="0.5" stop-color="#161c19"/>
+      <stop offset="1" stop-color="#0a0d0b"/>
+    </linearGradient>
+    <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#343d37"/>
+      <stop offset="1" stop-color="#101512"/>
+    </linearGradient>
+    <radialGradient id="cave" cx="0.5" cy="0.6" r="0.5">
+      <stop offset="0" stop-color="#c98f4a" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#85552b" stop-opacity="0.3"/>
+      <stop offset="0.7" stop-color="#2a1c11" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#050705" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="torch" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/>
+      <stop offset="0.3" stop-color="#e08a3c" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#sky)"/>
+
+  <g fill="#c6d4d6" opacity="0.22">
+    <circle cx="210" cy="74" r="1.4"/>
+    <circle cx="360" cy="44" r="1"/>
+    <circle cx="880" cy="70" r="1.2"/>
+    <circle cx="1010" cy="42" r="1.5"/>
+    <circle cx="1120" cy="110" r="1"/>
+  </g>
+
+  <path d="M0 340 L140 232 L300 300 L430 180 L600 290 L760 160 L900 280 L1030 190 L1200 310 V500 H0 Z" fill="#121a16"/>
+  <path d="M0 390 L160 300 L330 356 L520 250 L720 360 L880 270 L1050 350 L1200 300 V500 H0 Z" fill="#0c120f"/>
+
+  <path d="M0 500 L0 350 Q90 300 220 340 L300 500 Z" fill="url(#rock)"/>
+  <path d="M1200 500 L1200 330 Q1090 300 980 350 L900 500 Z" fill="url(#rock)"/>
+
+  <path d="M300 500 L340 330 Q380 240 470 230 L730 230 Q820 240 860 330 L900 500 Z" fill="url(#rock2)"/>
+  <path d="M470 500 L485 330 Q500 268 600 262 Q700 268 715 330 L730 500 Z" fill="#050806"/>
+  <path d="M485 500 L500 336 Q515 286 600 280 Q685 286 700 336 L715 500 Z" fill="url(#cave)"/>
+
+  <g fill="#080b09">
+    <path d="M300 500 L340 330 Q380 240 470 230 L420 250 Q350 290 330 380 L315 500 Z" opacity="0.7"/>
+    <path d="M900 500 L860 330 Q820 240 730 230 L780 250 Q850 290 870 380 L885 500 Z" opacity="0.7"/>
+  </g>
+
+  <g fill="#2c3630">
+    <path d="M240 420 L300 398 L338 424 L300 448 Z"/>
+    <path d="M870 430 L930 404 L980 428 L950 456 Z"/>
+    <path d="M150 470 L220 444 L270 472 L230 500 L160 500 Z"/>
+    <path d="M940 470 L1010 446 L1070 474 L1040 500 L950 500 Z"/>
+    <path d="M380 500 L430 468 L500 486 L520 500 Z"/>
+    <path d="M700 500 L750 472 L820 490 L830 500 Z"/>
+  </g>
+
+  <g>
+    <path d="M770 300 L790 300 L788 430 L772 430 Z" fill="#3a2a1a"/>
+    <path d="M775 300 Q760 320 772 336 Q786 318 775 300 Z" fill="#b4512a"/>
+    <circle cx="781" cy="292" r="40" fill="url(#torch)" filter="url(#blur)"/>
+    <path d="M772 296 Q766 282 781 272 Q796 282 790 296 Q783 302 772 296 Z" fill="#f2bd63" filter="url(#blur2)"/>
+    <path d="M776 294 Q772 284 781 278 Q790 284 786 294 Z" fill="#ffe6a6"/>
+  </g>
+
+  <g fill="#f0c070" opacity="0.14" filter="url(#blur)">
+    <ellipse cx="600" cy="390" rx="130" ry="70"/>
+  </g>
+
+  <path d="M300 500 Q360 300 600 280 Q840 300 900 500 Z" fill="none" stroke="#3a453d" stroke-opacity="0.25" stroke-width="3"/>
+
+  <g fill="#070a08">
+    <path d="M0 500 Q80 470 170 484 Q240 496 280 500 Z"/>
+    <path d="M920 500 Q980 470 1070 480 Q1140 490 1200 500 Z"/>
+  </g>
+
+  <g fill="#b9c6bb" opacity="0.14">
+    <circle cx="450" cy="360" r="1"/>
+    <circle cx="690" cy="340" r="1.2"/>
+    <circle cx="540" cy="420" r="0.8"/>
+    <circle cx="650" cy="400" r="0.9"/>
+  </g>
+</svg>

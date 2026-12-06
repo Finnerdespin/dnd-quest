@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Een donker sprookjesbos met mist tussen de bomen">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1b18"/>
+      <stop offset="0.5" stop-color="#1b2c24"/>
+      <stop offset="1" stop-color="#0a110d"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0.62" cy="0.28" r="0.55">
+      <stop offset="0" stop-color="#b9cfae" stop-opacity="0.3"/>
+      <stop offset="0.45" stop-color="#7e9a7e" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#7e9a7e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdcc7" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#cfdcc7" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#cfdcc7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c7156" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b3628" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <rect width="1200" height="500" fill="url(#haze)"/>
+
+  <g opacity="0.35" fill="#0a120e">
+    <path d="M80 0 h26 l-4 500 h-34 Z"/>
+    <path d="M240 0 h18 l6 500 h-30 Z"/>
+    <path d="M395 0 h14 l4 500 h-24 Z"/>
+    <path d="M530 0 h20 l-8 500 h-30 Z"/>
+    <path d="M1050 0 h22 l8 500 h-36 Z"/>
+    <path d="M1160 0 h16 l2 500 h-26 Z"/>
+  </g>
+
+  <g fill="#0d1712">
+    <path d="M120 500 L120 150 L155 105 L190 150 L190 500 Z"/>
+    <path d="M120 210 L55 300 L120 276 L185 300 Z"/>
+    <path d="M120 150 L72 236 L120 216 L168 236 Z"/>
+    <path d="M120 100 L84 170 L120 152 L156 170 Z"/>
+
+    <path d="M1020 500 L1020 120 L1060 70 L1100 120 L1100 500 Z"/>
+    <path d="M1020 190 L940 292 L1020 264 L1100 292 Z"/>
+    <path d="M1020 120 L958 228 L1020 202 L1082 228 Z"/>
+    <path d="M1020 60 L972 150 L1020 126 L1068 150 Z"/>
+
+    <path d="M690 500 L690 230 L718 194 L746 230 L746 500 Z"/>
+    <path d="M690 282 L634 366 L690 342 L746 366 Z"/>
+    <path d="M690 230 L650 312 L690 292 L730 312 Z"/>
+  </g>
+
+  <g fill="#101c15" opacity="0.9">
+    <path d="M310 500 L310 200 L334 170 L358 200 L358 500 Z"/>
+    <path d="M310 250 L262 326 L310 306 L358 326 Z"/>
+    <path d="M310 200 L274 274 L310 256 L346 274 Z"/>
+
+    <path d="M860 500 L860 250 L884 218 L908 250 L908 500 Z"/>
+    <path d="M860 300 L810 378 L860 358 L910 378 Z"/>
+    <path d="M860 250 L824 326 L860 308 L896 326 Z"/>
+  </g>
+
+  <rect x="0" y="300" width="1200" height="160" fill="url(#mist)"/>
+
+  <path d="M540 500 Q570 430 600 392 Q640 352 628 318 Q620 292 648 270 L700 268 Q668 300 680 338 Q694 382 726 430 Q754 468 770 500 Z" fill="url(#path)"/>
+
+  <g fill="#0a110c">
+    <path d="M0 500 Q60 420 150 448 Q210 468 250 500 Z"/>
+    <path d="M950 500 Q1020 420 1110 438 Q1170 452 1200 500 Z"/>
+    <path d="M420 500 Q470 452 530 468 Q570 482 590 500 Z"/>
+  </g>
+
+  <g fill="#a8c0a4" opacity="0.1" filter="url(#blur)">
+    <ellipse cx="420" cy="330" rx="280" ry="34"/>
+    <ellipse cx="820" cy="290" rx="240" ry="26"/>
+  </g>
+
+  <g stroke="#9db39a" stroke-opacity="0.12" stroke-width="2" filter="url(#blur2)">
+    <path d="M610 0 L560 320"/>
+    <path d="M660 0 L690 300"/>
+    <path d="M710 0 L640 340"/>
+  </g>
+
+  <g fill="#d7e3ce" opacity="0.5">
+    <circle cx="470" cy="220" r="1.3"/>
+    <circle cx="500" cy="260" r="1"/>
+    <circle cx="780" cy="210" r="1.2"/>
+    <circle cx="810" cy="250" r="1"/>
+    <circle cx="560" cy="300" r="0.9"/>
+    <circle cx="740" cy="330" r="1.1"/>
+  </g>
+
+  <path d="M0 500 Q250 470 520 488 T980 482 T1200 492 V500 Z" fill="#070b08"/>
+</svg>

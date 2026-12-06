@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grensland — speel je YAML-avontuur</title>
+  <meta name="description" content="Een DnD-achtig avontuur dat volledig in een YAML-bestand zit. Kies een held, rol de dobbelstenen en speel in je browser.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brand" aria-label="Grensland, naar start">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
+          <path d="M20 3 34 11v18L20 37 6 29V11Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 3v34M6 11l28 18M34 11 6 29" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <text x="20" y="25" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="currentColor">20</text>
+        </svg>
+      </span>
+      <span class="brand-text">Grensland<small>YAML-avonturen</small></span>
+    </a>
+    <nav class="topnav" aria-label="Hoofdmenu">
+      <button class="nav-btn" type="button" data-modal="adventures">Avonturen</button>
+      <button class="nav-btn" type="button" data-modal="assets">Assets</button>
+      <button class="nav-btn" type="button" data-modal="help">Uitleg</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="screen-home" class="screen">
+      <div class="hero">
+        <p class="eyebrow"><span></span> Eén YAML-bestand. Een heel avontuur.</p>
+        <h1>Speel een verhaal<br>dat je zelf <em>kunt schrijven</em>.</h1>
+        <p class="lede">
+          Kies een held, rol de dobbelstenen en trek het oude woud in. Elk gevecht,
+          elk voorwerp en elke scène komt uit een leesbaar <code>.yml</code>-bestand —
+          pas het aan en speel opnieuw.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">d20-regels</span>
+          <span class="tag">Lokale SQL-opslag</span>
+          <span class="tag">Eigen assets uploaden</span>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <section class="panel panel-adventures">
+          <header class="panel-head">
+            <h2>Kies je avontuur</h2>
+            <button class="link-btn" type="button" data-modal="adventures">Beheren</button>
+          </header>
+          <div id="adventure-list" class="adventure-list" aria-live="polite">
+            <p class="muted">Avonturen laden…</p>
+          </div>
+        </section>
+
+        <section class="panel panel-setup" id="setup-panel">
+          <header class="panel-head">
+            <h2>Maak je held</h2>
+            <span class="pill" id="setup-adventure">—</span>
+          </header>
+          <label class="field" for="player-name">
+            <span>Naam</span>
+            <input id="player-name" maxlength="40" placeholder="Bijv. Arwen de Rode" autocomplete="off">
+          </label>
+          <div class="field">
+            <span>Klasse</span>
+            <div id="class-picker" class="picker" role="radiogroup" aria-label="Klasse"></div>
+          </div>
+          <div class="field">
+            <span>Ras</span>
+            <div id="race-picker" class="picker picker-races" role="radiogroup" aria-label="Ras"></div>
+          </div>
+          <p class="hint" id="setup-hint">Je eigenschappen worden bij de start met 4d6 gerold.</p>
+          <button class="btn btn-primary btn-block" id="start-game" type="button">Begin het avontuur</button>
+        </section>
+
+        <section class="panel panel-resume">
+          <header class="panel-head">
+            <h2>Doorgaan</h2>
+          </header>
+          <div id="resume-list" class="resume-list">
+            <p class="muted">Nog geen opgeslagen spellen.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel panel-multiplayer">
+        <header class="panel-head">
+          <h2>Samen spelen</h2>
+          <span class="pill">1 DM · meerdere spelers</span>
+        </header>
+        <p class="muted">
+          Eén iemand is de DM en opent een sessie. De spelers komen binnen met een code,
+          typen wat ze willen doen en de DM beslist wat er gebeurt. Iedere speler heeft
+          een eigen personage, scène en gevecht.
+        </p>
+        <div class="mp-actions">
+          <button class="btn btn-primary" type="button" id="mp-create-open">Ik ben de DM — start een sessie</button>
+          <button class="btn" type="button" id="mp-join-open">Ik heb een code — sluit aan</button>
+          <button class="btn hidden" type="button" id="mp-resume-open">Terug naar kamer</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="screen-game" class="screen hidden">
+      <div class="game-top">
+        <button class="btn btn-ghost btn-small" id="back-home" type="button">← Alle avonturen</button>
+        <div class="game-title">
+          <span id="game-adventure">—</span>
+          <small id="game-turn"></small>
+        </div>
+        <button class="btn btn-ghost btn-small" id="open-assets-game" type="button">Assets</button>
+      </div>
+      <div class="game-grid">
+        <aside class="panel sheet" id="sheet" aria-label="Personage"></aside>
+        <section class="stage" id="stage" aria-live="polite"></section>
+        <aside class="panel journal" aria-label="Journaal">
+          <header class="panel-head">
+            <h2>Journaal</h2>
+          </header>
+          <div id="journal" class="journal-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Sluiten">×</button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="dice-overlay" class="dice-overlay hidden" role="status" aria-live="polite"></div>
+
+  <!-- ===================== Samen spelen (multiplayer) ===================== -->
+  <div id="mp-overlay" class="mp-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mp-top-title">
+    <div class="mp-shell">
+      <header class="mp-top">
+        <span class="brand-text">Grensland<small>samen spelen</small></span>
+        <span id="mp-top-title" class="mp-top-title">Samen spelen</span>
+        <button class="btn btn-ghost btn-small" type="button" id="mp-close">Sluiten</button>
+      </header>
+
+      <div class="mp-body">
+        <!-- ---------------------------------------------------- DM: nieuwe sessie -->
+        <section id="mp-view-create" class="mp-view hidden">
+          <div class="mp-narrow">
+            <h2>Nieuwe sessie</h2>
+            <p class="muted">Jij bent de DM. Kies een avontuur of upload een nieuwe <code>.yml</code>. Daarna deel je de code met je spelers.</p>
+            <form id="mp-create-form" class="mp-form">
+              <label class="field" for="mp-create-adventure">
+                <span>Avontuur</span>
+                <select id="mp-create-adventure"></select>
+              </label>
+              <label class="field" for="mp-create-file">
+                <span>Of upload een nieuw <code>.yml</code>-avontuur</span>
+                <input type="file" id="mp-create-file" accept=".yml,.yaml">
+              </label>
+              <div class="field-row">
+                <label class="field" for="mp-create-title">
+                  <span>Sessienaam (optioneel)</span>
+                  <input id="mp-create-title" maxlength="80" placeholder="Bijv. Vrijdagavondgroep">
+                </label>
+                <label class="field" for="mp-create-dm">
+                  <span>Jouw naam als DM</span>
+                  <input id="mp-create-dm" maxlength="40" placeholder="DM">
+                </label>
+              </div>
+              <label class="field" for="mp-create-characters">
+                <span>Wie maakt de personages?</span>
+                <select id="mp-create-characters">
+                  <option value="players">Spelers maken zelf een held</option>
+                  <option value="dm">Ik (de DM) maak de helden</option>
+                </select>
+              </label>
+              <p class="hint">Alleen de DM kan avonturen uploaden en de sessie starten.</p>
+              <button class="btn btn-primary btn-block" type="submit">Sessie maken</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------- Speler: join -->
+        <section id="mp-view-join" class="mp-view hidden">
+          <div class="mp-narrow">
+            <h2>Sluit aan</h2>
+            <p class="muted">Vul de code in die je van de DM kreeg. Je krijgt een eigen personage en scherm.</p>
+            <form id="mp-join-form" class="mp-form">
+              <div class="field-row">
+                <label class="field" for="mp-join-code">
+                  <span>Kamercode</span>
+                  <input id="mp-join-code" maxlength="12" placeholder="ABC123" autocomplete="off" autocapitalize="characters">
+                </label>
+                <label class="field" for="mp-join-name">
+                  <span>Jouw naam</span>
+                  <input id="mp-join-name" maxlength="40" placeholder="Bijv. Arwen" autocomplete="off">
+                </label>
+              </div>
+              <div id="mp-join-info" class="mp-room-info"></div>
+              <div id="mp-join-character" class="mp-join-character"></div>
+              <button class="btn btn-primary btn-block" type="submit">Binnenkomen</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- Kamer -->
+        <section id="mp-view-room" class="mp-view hidden">
+          <div class="mp-room">
+            <aside class="mp-side" id="mp-side" aria-label="Spelers en bediening"></aside>
+            <main class="mp-main" id="mp-main" aria-live="polite"></main>
+            <aside class="mp-chat-panel" aria-label="Chat">
+              <header class="mp-chat-head">
+                <h3>Chat</h3>
+                <span id="mp-chat-count" class="muted"></span>
+              </header>
+              <div id="mp-chat-list" class="mp-chat-list"></div>
+              <form id="mp-chat-form" class="mp-chat-form">
+                <input id="mp-chat-input" maxlength="500" placeholder="Typ een bericht…" autocomplete="off">
+                <button class="btn btn-small btn-primary" type="submit">Stuur</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+  <script src="/static/js/multiplayer.js" defer></script>
+</body>
+</html>

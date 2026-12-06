@@ -1,0 +1,652 @@
+# ==========================================================================
+#  De Schaduw over Molenvliet
+#  Een volledig DnD-avontuur in één YAML-bestand.
+#
+#  Alles wat de engine nodig heeft staat hieronder: regels, klassen, rassen,
+#  voorwerpen, vijanden en scènes. Pas gerust tekst, balans of keuzes aan;
+#  de site leest dit bestand bij elk nieuw spel opnieuw in.
+# ==========================================================================
+
+meta:
+  id: schaduw-over-molenvliet
+  title: "De Schaduw over Molenvliet"
+  subtitle: "Een avontuur voor één held"
+  author: "OpenBot"
+  description: >-
+    Kinderen verdwijnen uit het dorp Molenvliet. Volg de sporen het oude woud
+    in, trotseer de mijngangen en ontdek wie er achter de schaduw zit.
+  start_scene: dorp
+
+rules:
+  proficiency_bonus: 2
+  xp_thresholds: [0, 80, 200, 400, 700]
+
+# --------------------------------------------------------------------------
+# Klassen
+# --------------------------------------------------------------------------
+classes:
+  krijger:
+    name: Krijger
+    description: "Sterk, taai en recht vooruit. Lost problemen het liefst met staal op."
+    hit_die: 10
+    primary: STR
+    proficiencies: [STR, CON]
+    starting_gold: 25
+    starting_items: [kortzwaard, lederen_harnas, genezende_drank]
+
+  schurk:
+    name: Schurk
+    description: "Snel, sluw en moeilijk te raken. Vindt altijd een uitweg."
+    hit_die: 8
+    primary: DEX
+    proficiencies: [DEX, INT]
+    starting_gold: 35
+    starting_items: [dolk, lederen_harnas, genezende_drank]
+
+  magier:
+    name: Magier
+    description: "Leergierig en scherpzinnig. Ziet patronen die anderen ontgaan."
+    hit_die: 6
+    primary: INT
+    proficiencies: [INT, WIS]
+    starting_gold: 30
+    starting_items: [staf, reizigersmantel, genezende_drank, genezende_drank]
+
+# --------------------------------------------------------------------------
+# Rassen
+# --------------------------------------------------------------------------
+races:
+  mens:
+    name: Mens
+    description: "Veelzijdig en vasthoudend. Overal een beetje thuis."
+    bonus: {STR: 1, DEX: 1, CON: 1, INT: 1, WIS: 1, CHA: 1}
+
+  elf:
+    name: Elf
+    description: "Scherpe zintuigen en een lichtvoetige tred."
+    bonus: {DEX: 2, WIS: 1}
+
+  dwerg:
+    name: Dwerg
+    description: "Taai als rots, met een neus voor goud en gevaar."
+    bonus: {CON: 2, STR: 1}
+
+  halfling:
+    name: Halfling
+    description: "Klein van stuk, groot van geluk."
+    bonus: {DEX: 2, CHA: 1}
+
+# --------------------------------------------------------------------------
+# Voorwerpen
+# --------------------------------------------------------------------------
+items:
+  kortzwaard:
+    name: Kortzwaard
+    type: weapon
+    damage: 1d6
+    attack_bonus: 1
+    stat: STR
+    price: 12
+    description: "Een degelijk zwaard uit de smidse van Molenvliet."
+
+  dolk:
+    name: Dolk
+    type: weapon
+    damage: 1d4
+    attack_bonus: 2
+    finesse: true
+    price: 8
+    description: "Licht en snel; geschikt voor een verrassing."
+
+  staf:
+    name: Staf
+    type: weapon
+    damage: 1d6
+    attack_bonus: 1
+    stat: INT
+    price: 6
+    description: "Eikenhout, vol krassen van reizen en studie."
+
+  schaduwzwaard:
+    name: Schaduwzwaard
+    type: weapon
+    damage: 1d8
+    attack_bonus: 2
+    finesse: true
+    price: 0
+    description: "Het lemmet drinkt licht. Een erfstuk uit vervlogen tijden."
+
+  lederen_harnas:
+    name: Lederen harnas
+    type: armor
+    ac_bonus: 2
+    price: 25
+    description: "Soepel leer dat je bewegingen niet hindert."
+
+  reizigersmantel:
+    name: Reizigersmantel
+    type: armor
+    ac_bonus: 1
+    price: 10
+    description: "Geweven stof met versterkte schouderstukken."
+
+  maliënkolder:
+    name: Maliënkolder
+    type: armor
+    ac_bonus: 4
+    max_dex: 2
+    price: 45
+    description: "Zwaar, maar betrouwbaar. Het gekletter verraadt je."
+
+  genezende_drank:
+    name: Genezende drank
+    type: consumable
+    heal: 2d4+2
+    price: 20
+    description: "Rode vloeistof die naar kruiden en ijzer smaakt."
+
+  reisrantsoen:
+    name: Reisrantsoen
+    type: consumable
+    heal: 1d4+1
+    price: 4
+    description: "Gedroogd vlees, brood en een handvol noten."
+
+  toorts:
+    name: Toorts
+    type: gear
+    price: 2
+    description: "Een bundel harsdoordrenkt hout. Nuttig in het donker."
+
+  ruwe_pels:
+    name: Ruwe pels
+    type: treasure
+    price: 6
+    description: "De vacht van een wolf. De looier betaalt er aardig voor."
+
+  goblin_oor:
+    name: Goblinoor
+    type: treasure
+    price: 1
+    description: "Bewijs dat je een goblin hebt verslagen. Ruikt niet best."
+
+  amulet:
+    name: Schaduwamulet
+    type: treasure
+    price: 40
+    description: "Een zwart steentje dat warm aanvoelt. Waarschijnlijk vervloekt."
+
+# --------------------------------------------------------------------------
+# Vijanden
+# --------------------------------------------------------------------------
+enemies:
+  wolf:
+    name: Wolf
+    hp: 11
+    ac: 12
+    attack_bonus: 3
+    damage: 1d6+1
+    xp: 40
+    loot:
+      - {item: ruwe_pels, chance: 0.7}
+
+  goblin:
+    name: Goblin
+    hp: 7
+    ac: 13
+    attack_bonus: 2
+    damage: 1d4
+    xp: 30
+    loot:
+      - {item: goblin_oor, chance: 0.7}
+      - {gold: 1d6, chance: 0.6}
+
+  shaman:
+    name: Schaduwshaman
+    hp: 16
+    ac: 13
+    attack_bonus: 2
+    damage: 1d6
+    xp: 120
+    loot:
+      - {item: amulet, chance: 1}
+      - {gold: 2d6, chance: 1}
+
+# --------------------------------------------------------------------------
+# Scènes
+# --------------------------------------------------------------------------
+scenes:
+
+  # ---------------------------------------------------------------- dorp
+  dorp:
+    title: "Molenvliet bij avond"
+    image: dorp.svg
+    text: |
+      De laatste zonnestralen zakken achter de molen. Op het plein hangt een
+      gespannen stilte: drie kinderen zijn deze week verdwenen, en niemand
+      durft nog na zonsondergang de weg op.
+
+      Burgemeester Van Dael staat bij de put en kijkt telkens naar het woud.
+      Aan de overkant lokt de markt met flakkerende lantaarns; de herberg
+      dampt van warm eten en zachte stemmen. Jij bent hier niet toevallig.
+    choices:
+      - text: "Spreek burgemeester Van Dael aan."
+        to: burgemeester
+      - text: "Ga naar de markt."
+        to: markt
+      - text: "Ga de herberg binnen."
+        to: herberg
+      - text: "Verlaat het dorp richting het woud."
+        to: bos
+        requires:
+          flag: opdracht
+          reason: "Je weet nog niet goed waarom je het woud in zou gaan. Praat eerst met de burgemeester."
+
+  # --------------------------------------------------------------- markt
+  markt:
+    title: "De markt van Molenvliet"
+    image: dorp.svg
+    text: |
+      Kraampjes ruiken naar appels, teer en leer. De smid knikt naar je
+      wapenrusting; de kruidenvrouw roert in een dampende pot. Aan het einde
+      van de kraamrij hangt een bord: "GEEN KREDIET, OOK NIET VOOR HELDEN."
+    shop: [kortzwaard, dolk, staf, lederen_harnas, reizigersmantel, maliënkolder, genezende_drank, reisrantsoen, toorts]
+    choices:
+      - text: "Probeer op de prijzen af te dingen."
+        check:
+          stat: CHA
+          dc: 13
+          label: "Afdingen (Charisma, DC 13)"
+          success_effects:
+            - {type: gold, amount: 5}
+            - {type: flag, flag: afgedongen, message: "De koopman zucht en gooit er vijf goudstukken korting bovenop."}
+          fail_effects:
+            - {type: flag, flag: afgedongen}
+            - {type: log, message: "De koopman kijkt je ijzig aan. Afdingen zit er niet meer in.", kind: story}
+          success_to: markt
+          fail_to: markt
+        requires:
+          not_flag: afgedongen
+          reason: "Je hebt je onderhandelingspositie al verspeeld."
+      - text: "Terug naar het dorpsplein."
+        to: dorp
+
+  # --------------------------------------------------------- burgemeester
+  burgemeester:
+    title: "Burgemeester Van Dael"
+    image: dorp.svg
+    text: |
+      "Drie kinderen," zegt Van Dael zacht. "Allemaal in de buurt van de oude
+      mijn gezien. De mijnwerkers zeggen dat er weer licht brandt in de
+      schacht, maar niemand durft te gaan kijken."
+
+      Hij kijkt je aan. "Vind ze. Ik geef je een voorschot en de beloning
+      blijft niet uit. En {name}... neem een lamp mee. Of een scherp zwaard."
+    choices:
+      - text: "Ik neem de opdracht aan. (Voorschot: 10 goud)"
+        to: dorp
+        requires:
+          not_flag: opdracht
+          reason: "Je hebt de opdracht al aangenomen."
+        effects:
+          - {type: flag, flag: opdracht, message: "Van Dael drukt je de hand en stopt je tien goudstukken toe."}
+          - {type: gold, amount: 10}
+          - {type: log, message: "Nieuwe opdracht: vind de verdwenen kinderen van Molenvliet.", kind: story}
+      - text: "Wat weet je van de oude mijn?"
+        to: mijn_verhaal
+      - text: "Terug naar het plein."
+        to: dorp
+
+  mijn_verhaal:
+    title: "Het verhaal van de mijn"
+    image: dorp.svg
+    text: |
+      "Vroeger haalden we er zilver," zegt Van Dael. "Tot de gangen instortten.
+      De mijnwerkers zeiden dat er iets onder de berg woonde. Onzin, dacht ik.
+      Maar sinds de kinderen verdwijnen, branden er weer vuren in de diepte."
+
+      Hij wrijft over zijn baard. "De ingang ligt voorbij de oude eik, aan de
+      noordkant van het woud. Als je daar komt, let op de rotsen. Ze zijn er
+      niet altijd geweest."
+    choices:
+      - text: "Bedankt. Ik ga."
+        to: burgemeester
+
+  # -------------------------------------------------------------- herberg
+  herberg:
+    title: "Herberg De Kromme Molen"
+    image: dorp.svg
+    text: |
+      Binnen is het warm en rumoerig. Een bard speelt zacht, boeren buigen
+      zich over hun borden en de waardin veegt met een doek over de toog alsof
+      dat de wereld kan redden.
+
+      Een bed kost vijf goudstukken. Een maaltijd één. Geruchten zijn gratis,
+      maar niet altijd betrouwbaar.
+    choices:
+      - text: "Huur een kamer en slaap. (5 goud, volledig herstel)"
+        to: herberg
+        requires:
+          gold: 5
+          reason: "Je hebt niet genoeg goud voor een kamer."
+        effects:
+          - {type: gold, amount: -5}
+          - {type: heal_full}
+      - text: "Bestel een warme maaltijd. (1 goud)"
+        to: herberg
+        requires:
+          gold: 1
+          reason: "Je hebt geen goud voor eten."
+        effects:
+          - {type: gold, amount: -1}
+          - {type: hp, amount: 3}
+      - text: "Luister naar de geruchten aan de bar."
+        check:
+          stat: WIS
+          dc: 10
+          label: "Geruchten oppikken (Wijsheid, DC 10)"
+          success_to: gerucht
+          fail_to: herberg
+          fail_effects:
+            - {type: log, message: "Het gesprek verstomt zodra je aanschuift. Je hoort alleen hoe een boer zijn soep slurpt.", kind: story}
+      - text: "Terug naar het plein."
+        to: dorp
+
+  gerucht:
+    title: "Een half gefluisterd verhaal"
+    image: dorp.svg
+    text: |
+      Een oude jager leunt naar je toe. "Die shaman draagt een amulet van
+      zwart steen. Zolang hij dat bij zich heeft, ziet hij je aankomen."
+
+      Hij tikt tegen zijn slaap. "Maar hij is nog steeds een goblin. En
+      goblins vergeten hun rug. Pak ze van twee kanten aan, of sla toe
+      voordat ze het weten."
+
+      Je hebt een nuttige aanwijzing opgedaan.
+    choices:
+      - text: "Bedankt, jager."
+        to: herberg
+
+  # ----------------------------------------------------------------- bos
+  bos:
+    title: "Het oude woud"
+    image: bos.svg
+    text: |
+      De bomen sluiten zich achter je. Het pad is nauwelijks zichtbaar tussen
+      wortels en varens; ergens boven je roept een uil. De lucht ruikt naar
+      natte aarde en iets scherpers — rook. Houtskool. Misschien iets anders.
+
+      Tussen de stammen zie je sporen in de modder. Aan de noordkant glinsteren
+      natte rotsen boven de boomtoppen.
+    choices:
+      - text: "Volg het smalle bospad noordwaarts."
+        to: wolf
+      - text: "Bestudeer de sporen in de modder."
+        check:
+          stat: WIS
+          dc: 12
+          label: "Sporen lezen (Wijsheid, DC 12)"
+          success_to: sporen
+          success_effects:
+            - {type: xp, amount: 20}
+          fail_to: verdwaald
+      - text: "Slulp langs de natte rotsen."
+        check:
+          stat: DEX
+          dc: 13
+          label: "Langs de rotsen sluipen (Behendigheid, DC 13)"
+          success_to: mijn_ingang
+          success_effects:
+            - {type: flag, flag: mijn_open, message: "Je vindt een smalle doorgang tussen de rotsen en markeert hem met een stapel stenen."}
+          fail_to: bos
+          fail_effects:
+            - {type: hp, amount: -2}
+            - {type: log, message: "Je glijdt uit over de natte steen en schaaft je arm open.", kind: danger}
+      - text: "Terug naar het dorp."
+        to: dorp
+
+  wolf:
+    title: "Ogen tussen de bomen"
+    image: bos.svg
+    text: |
+      Het pad versmalt tot een geul tussen twee rotswanden. Dan: een laag
+      grommen. Een magere wolf stapt uit de schaduw, lip opgetrokken, ogen
+      vastberaden op jou gericht.
+
+      Er is geen ruimte om rustig langs te lopen.
+    combat:
+      enemy: wolf
+      victory_to: wolf_win
+      defeat_to: gameover
+      flee_to: bos
+      flee_dc: 11
+
+  wolf_win:
+    title: "Adem in de kou"
+    image: bos.svg
+    text: |
+      De wolf zakt in elkaar. Je handen trillen, maar je leeft nog. Voorbij de
+      rotswanden wordt het lichter tussen de bomen: daar ligt een open plek
+      met een donkere spleet in de heuvel — de mijningang.
+
+      Achter je krullen de sporen van de wolf samen met kleinere, mensachtige
+      voetafdrukken. Je bent op de goede weg.
+    choices:
+      - text: "Ga naar de mijningang."
+        to: mijn_ingang
+      - text: "Terug naar het dorp om op adem te komen."
+        to: dorp
+
+  sporen:
+    title: "Voetafdrukken in de modder"
+    image: bos.svg
+    text: |
+      Kleine voeten, blootsvoets, naast elkaar. En daartussen grotere,
+      klauwachtige prenten die van de rotsen komen. De sporen lopen noordwaarts,
+      naar de open plek bij de heuvel.
+
+      Bij een doornstruik vind je een stukje rode stof. Een kindersjaal.
+    choices:
+      - text: "Volg de sporen naar de heuvel."
+        to: mijn_ingang
+      - text: "Ga terug naar het dorp met wat je hebt gevonden."
+        to: dorp
+
+  verdwaald:
+    title: "Verdwaald"
+    image: bos.svg
+    text: |
+      Je raakt het spoor kwijt. De bomen lijken allemaal op elkaar en de
+      schemering verandert de weg in een doolhof. Takken krassen langs je
+      armen.
+
+      Na een tijd vind je toch een bekend pad terug.
+    choices:
+      - text: "Vecht je terug naar het bospad. (verliest 1 HP)"
+        to: bos
+        effects:
+          - {type: hp, amount: -1}
+
+  # ---------------------------------------------------------- mijn ingang
+  mijn_ingang:
+    title: "De oude mijningang"
+    image: mijn.svg
+    text: |
+      Een gapende spleet tussen zwarte rotsen. Warme lucht walmt naar buiten,
+      samen met de geur van houtskool en iets zoets, bijna bedorven. Diep
+      binnen flakkert licht.
+
+      Een grote steen versperrt de doorgang. Aan de zijkant is een smalle
+      opening, nauwelijks breed genoeg voor een volwassene.
+    choices:
+      - text: "Til de steen weg."
+        check:
+          stat: STR
+          dc: 13
+          label: "Steen wegtillen (Kracht, DC 13)"
+          success_to: mijn_gang
+          success_effects:
+            - {type: flag, flag: mijn_open, message: "Met een doffe dreun rolt de steen opzij. De weg naar binnen ligt open."}
+            - {type: xp, amount: 20}
+          fail_to: mijn_ingang
+          fail_effects:
+            - {type: hp, amount: -2}
+            - {type: log, message: "De steen verschuift niet, maar je rug protesteert luid.", kind: danger}
+      - text: "Wring je door de smalle opening."
+        requires:
+          flag: mijn_open
+          reason: "De smalle opening is te krap; je moet eerst de steen verplaatsen."
+        to: mijn_gang
+      - text: "Terug naar het woud."
+        to: bos
+
+  mijn_gang:
+    title: "In de buik van de berg"
+    image: mijn.svg
+    text: |
+      Het licht van buiten sterft achter je. De gang daalt: hier en daar zijn
+      oude mijnbalken verrot, de vloer is bezaaid met puin. Het geflacker komt
+      van verderop, voorbij een splitsing.
+
+      Rechts zie je een ingestorte zijgang. Links kringelt de hoofdgang naar
+      beneden, waar iets metaalachtigs tikt. Tik. Tik. Tik.
+    choices:
+      - text: "Steek een toorts aan en volg de hoofdgang."
+        to: tempel
+        requires:
+          item: toorts
+          reason: "Je hebt geen toorts bij je."
+        effects:
+          - {type: xp, amount: 20}
+          - {type: log, message: "Het toortslicht duwt de duisternis terug. De gang daalt dieper de berg in.", kind: story}
+      - text: "Volg de geur in het donker."
+        to: tempel
+        effects:
+          - {type: xp, amount: 20}
+          - {type: hp, amount: -1}
+          - {type: log, message: "Je stoot je scheenbeen aan een vergeten balk, maar vindt de weg.", kind: danger}
+      - text: "Onderzoek de ingestorte zijgang."
+        check:
+          stat: INT
+          dc: 12
+          label: "Zijgang onderzoeken (Intelligentie, DC 12)"
+          success_to: schatkamer
+          fail_to: mijn_gang
+          fail_effects:
+            - {type: hp, amount: -2}
+            - {type: log, message: "Een steen komt los en schampt je schouder. Geen schat te bekennen.", kind: danger}
+      - text: "Rust even uit bij een oud mijnlampje. (eenmalig, volledig herstel)"
+        to: mijn_gang
+        requires:
+          not_flag: kamp
+          reason: "Je hebt hier al uitgerust."
+        effects:
+          - {type: flag, flag: kamp}
+          - {type: heal_full}
+          - {type: log, message: "Je dooft je lamp, leunt tegen de rotswand en ademt langzaam. Even is er alleen stilte.", kind: heal}
+      - text: "Terug naar buiten."
+        to: mijn_ingang
+
+  schatkamer:
+    title: "Een vergeten schuilplaats"
+    image: mijn.svg
+    text: |
+      Achter het puin ligt een kleine kamer die de instorting heeft overleefd.
+      Een oude kist staat scheef tegen de wand, het deksel half verrot.
+      Binnenin: een zwaard dat geen licht weerkaatst, en een handvol munten.
+
+      Op de muur staat in krassen: "LAAT HET LIGGEN". Iemand heeft het toch
+      meegenomen. Of geprobeerd.
+    choices:
+      - text: "Neem het Schaduwzwaard en de munten. (20 goud)"
+        to: mijn_gang
+        requires:
+          not_flag: schat
+          reason: "Je hebt de kamer al leeggehaald."
+        effects:
+          - {type: item, item: schaduwzwaard}
+          - {type: gold, amount: 20}
+          - {type: flag, flag: schat}
+      - text: "Laat het liggen en ga verder."
+        to: mijn_gang
+
+  # -------------------------------------------------------------- tempel
+  tempel:
+    title: "De schaduwtempel"
+    image: tempel.svg
+    text: |
+      De gang opent zich in een natuurlijke grot. Fakkels met groene vlammen
+      werpen dansende schaduwen op de wanden. In het midden staat een kooi van
+      verwrongen wortels; daarin drie kinderen, dicht tegen elkaar.
+
+      Voor de kooi draait een goblin met een zwarte amulet zich om. Naast hem
+      grijnst een tweede goblin. "Kijk eens," sist de shaman. "Er is er nog
+      één komen lopen."
+    combat:
+      enemies: [goblin, shaman]
+      victory_to: kinderen
+      defeat_to: gameover
+      flee_to: mijn_gang
+      flee_dc: 13
+
+  kinderen:
+    title: "De kooi gaat open"
+    image: tempel.svg
+    text: |
+      De shaman valt. De groene vlammen doven één voor één. De goblin bij de
+      kooi probeert te vluchten, maar struikelt over zijn eigen voeten en
+      verdwijnt gillend de gang in.
+
+      De kinderen kijken je aan met grote ogen. Het jongste meisje heeft haar
+      sjaal nog om. "Wij wisten wel dat er iemand zou komen," fluistert ze.
+
+      Achter de kooi zie je nog een altaar vol munten en snuisterijen.
+    choices:
+      - text: "Breng de kinderen naar buiten. (80 XP, 40 goud beloning)"
+        to: dorp_einde
+        effects:
+          - {type: xp, amount: 80}
+          - {type: gold, amount: 40}
+          - {type: flag, flag: gered}
+      - text: "Doorzoek eerst het altaar."
+        to: kinderen
+        requires:
+          not_flag: tempel_buit
+          reason: "Je hebt het altaar al leeggehaald."
+        effects:
+          - {type: gold, amount: 15}
+          - {type: item, item: amulet}
+          - {type: flag, flag: tempel_buit}
+
+  # -------------------------------------------------------------- einde
+  dorp_einde:
+    title: "Terug in Molenvliet"
+    image: dorp.svg
+    ending:
+      type: victory
+      title: "Het dorp is gered"
+    text: |
+      De kinderen rennen voor je uit het plein op. Binnen enkele minuten
+      staat heel Molenvliet om je heen: juichstemmen, tranen, vers brood en
+      een beker die veel te vol wordt ingeschonken.
+
+      Burgemeester Van Dael drukt je opnieuw de hand. "Je hebt meer gedaan
+      dan we hadden durven hopen. Molenvliet staat bij je in het krijt."
+
+      Die nacht slaap je zonder dromen. De schaduw boven het dorp is weg.
+      Voor nu.
+
+  gameover:
+    title: "De schaduw wint"
+    image: mijn.svg
+    ending:
+      type: defeat
+      title: "Je avontuur eindigt hier"
+    text: |
+      De kou trekt door je ledematen. De stemmen van de kinderen worden
+      zachter, alsof ze van heel ver komen. Boven je dooft het laatste
+      groene licht.
+
+      Molenvliet wacht tevergeefs. Misschien is er iemand anders die het
+      probeert. Misschien ook niet.

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Een dorp bij avond onder een heldere maan">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101d26"/>
+      <stop offset="0.45" stop-color="#22343a"/>
+      <stop offset="0.78" stop-color="#3a4034"/>
+      <stop offset="1" stop-color="#1a2018"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="0.77" cy="0.23" r="0.42">
+      <stop offset="0" stop-color="#f7e9bd" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#d8bd82" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d8bd82" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a32"/>
+      <stop offset="1" stop-color="#17211b"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a241d"/>
+      <stop offset="1" stop-color="#0b100d"/>
+    </linearGradient>
+    <linearGradient id="house" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#202a24"/>
+      <stop offset="1" stop-color="#0d1310"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <rect width="1200" height="500" fill="url(#moonGlow)"/>
+
+  <g fill="#f5eccb">
+    <circle cx="140" cy="80" r="1.6" opacity="0.7"/>
+    <circle cx="260" cy="46" r="1.1" opacity="0.5"/>
+    <circle cx="340" cy="112" r="1.4" opacity="0.6"/>
+    <circle cx="470" cy="62" r="1" opacity="0.45"/>
+    <circle cx="560" cy="130" r="1.5" opacity="0.55"/>
+    <circle cx="690" cy="58" r="1.1" opacity="0.4"/>
+    <circle cx="760" cy="150" r="1.2" opacity="0.5"/>
+    <circle cx="1030" cy="96" r="1.5" opacity="0.55"/>
+    <circle cx="1110" cy="180" r="1" opacity="0.4"/>
+    <circle cx="880" cy="200" r="1.2" opacity="0.35"/>
+  </g>
+
+  <circle cx="925" cy="122" r="48" fill="#f3e7c5" opacity="0.92"/>
+  <circle cx="925" cy="122" r="70" fill="#f3e7c5" opacity="0.12" filter="url(#soft)"/>
+  <circle cx="942" cy="108" r="9" fill="#d9cda8" opacity="0.35"/>
+  <circle cx="910" cy="140" r="6" fill="#d9cda8" opacity="0.28"/>
+
+  <g fill="#c9d3c6" opacity="0.12" filter="url(#soft)">
+    <ellipse cx="280" cy="120" rx="200" ry="26"/>
+    <ellipse cx="760" cy="82" rx="150" ry="20"/>
+    <ellipse cx="1030" cy="210" rx="180" ry="18"/>
+  </g>
+
+  <path d="M0 320 Q160 250 320 300 T650 290 Q830 255 1000 305 T1200 280 V500 H0 Z" fill="url(#hillBack)"/>
+  <path d="M0 370 Q180 320 360 360 T760 345 Q980 320 1200 365 V500 H0 Z" fill="url(#hillFront)"/>
+
+  <g>
+    <path d="M120 356 h96 v58 h-96 z" fill="url(#house)"/>
+    <path d="M110 358 L168 312 L226 358 Z" fill="#161f19"/>
+    <rect x="146" y="382" width="16" height="20" fill="#f0bf6c" opacity="0.85"/>
+    <rect x="178" y="382" width="16" height="20" fill="#e8a94f" opacity="0.7"/>
+
+    <path d="M250 336 h120 v78 h-120 z" fill="url(#house)"/>
+    <path d="M238 338 L310 282 L382 338 Z" fill="#131b16"/>
+    <rect x="286" y="366" width="18" height="24" fill="#f2c471" opacity="0.9"/>
+    <rect x="322" y="366" width="18" height="24" fill="#d99a45" opacity="0.65"/>
+
+    <path d="M430 362 h94 v54 h-94 z" fill="url(#house)"/>
+    <path d="M420 364 L477 322 L534 364 Z" fill="#18211b"/>
+    <rect x="462" y="388" width="15" height="18" fill="#eebe6a" opacity="0.75"/>
+
+    <path d="M700 374 h108 v48 h-108 z" fill="url(#house)"/>
+    <path d="M688 376 L754 334 L820 376 Z" fill="#161f19"/>
+    <rect x="738" y="396" width="16" height="18" fill="#f0bd68" opacity="0.8"/>
+
+    <path d="M860 350 h132 v72 h-132 z" fill="url(#house)"/>
+    <path d="M846 352 L926 300 L1006 352 Z" fill="#121a15"/>
+    <rect x="900" y="380" width="20" height="26" fill="#f4c977" opacity="0.9"/>
+    <rect x="944" y="380" width="20" height="26" fill="#dd9f4b" opacity="0.6"/>
+  </g>
+
+  <g fill="#0c120e">
+    <path d="M28 500 L28 330 Q30 300 44 300 Q58 300 60 330 L60 500 Z"/>
+    <path d="M640 500 L640 300 Q642 272 656 272 Q670 272 672 300 L672 500 Z"/>
+    <path d="M1070 500 L1070 320 Q1072 292 1086 292 Q1100 292 1102 320 L1102 500 Z"/>
+    <path d="M60 360 Q100 330 150 348 Q120 356 60 380 Z"/>
+    <path d="M672 330 Q710 300 760 320 Q720 330 672 350 Z"/>
+    <path d="M1102 350 Q1140 322 1190 340 Q1150 350 1102 372 Z"/>
+    <path d="M0 500 Q80 440 180 462 Q280 484 360 500 Z"/>
+    <path d="M780 500 Q870 452 980 470 Q1090 488 1200 500 Z"/>
+  </g>
+
+  <g fill="#f6cf7d" opacity="0.16" filter="url(#soft2)">
+    <circle cx="154" cy="392" r="26"/>
+    <circle cx="295" cy="378" r="32"/>
+    <circle cx="910" cy="392" r="34"/>
+    <circle cx="754" cy="404" r="22"/>
+  </g>
+
+  <path d="M0 500 Q200 468 430 486 T900 480 T1200 492 V500 Z" fill="#080c09"/>
+</svg>
