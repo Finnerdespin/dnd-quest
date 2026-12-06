@@ -158,7 +158,7 @@ def index():
 def health():
     return jsonify({
         "ok": True,
-        "database": db.DB_PATH,
+        "database": db.describe_backend(),
         "adventures": len(engine.list_adventures()),
     })
 

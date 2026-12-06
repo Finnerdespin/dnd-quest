@@ -51,6 +51,35 @@ Standaard luistert de app op `0.0.0.0`, zodat spelers op hetzelfde netwerk
 kunnen meedoen. Gebruik `HOST=127.0.0.1` als je alleen lokaal wilt spelen.
 De app heeft geen wachtwoorden of accounts: zet hem niet openbaar op internet.
 
+## Supabase / Postgres
+
+Standaard gebruikt de app lokale SQLite (`data/dnd.sql`). Zet `DATABASE_URL`
+op een Postgres-URL om op Supabase te draaien; de tabellen worden bij het
+starten automatisch aangemaakt (`schema_postgres.sql`).
+
+```bash
+cp .env.example .env      # vul je eigen Supabase-URL in
+./start.sh                # laadt .env automatisch
+# of:
+DATABASE_URL='postgresql://...' python3 app.py
+```
+
+Een Supabase-URL ziet er zo uit (session pooler, poort 5432):
+
+```
+postgresql://postgres.<project-ref>:<wachtwoord>@aws-1-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require
+```
+
+Let op:
+
+- Gebruik de **pooler-host** (`aws-<n>-<regio>.pooler.supabase.com`). De directe
+  host `db.<ref>.supabase.co` is bij nieuwe projecten IPv6-only en daardoor
+  vanaf veel machines onbereikbaar.
+- Poort `5432` is de session pooler, `6543` de transaction pooler. Op `6543`
+  zet de app automatisch prepared statements uit.
+- `DATABASE_URL` wordt alleen gebruikt als `DND_DB` niet is gezet; de tests
+  forceren `DND_DB` en blijven dus op SQLite.
+
 ## Wat zit erin?
 
 | Bestand | Functie |
@@ -58,9 +87,10 @@ De app heeft geen wachtwoorden of accounts: zet hem niet openbaar op internet.
 | `app.py` | Flask-routes en JSON-API |
 | `engine.py` | Spelengine: YAML laden/valideren, personage, checks, gevecht, effecten |
 | `multiplayer.py` | Kamers, deelnemers, chat, intenties en DM-besturing |
-| `db.py` | SQLite-verbinding en initialisatie |
-| `schema.sql` | Tabellen `games`, `log`, `uploads`, `rooms`, `players`, `chat`, `intents` |
-| `data/dnd.sql` | De lokale database (wordt automatisch aangemaakt) |
+| `db.py` | Databasekoppeling: SQLite standaard, Postgres via `DATABASE_URL` |
+| `schema.sql` | SQLite-tabellen `games`, `log`, `uploads`, `rooms`, `players`, `chat`, `intents` |
+| `schema_postgres.sql` | Zelfde tabellen voor Postgres/Supabase |
+| `data/dnd.sql` | De lokale SQLite-database (wordt automatisch aangemaakt) |
 | `adventures/*.yml` | Avonturen; elk bestand is één avontuur |
 | `uploads/` | Geüploade afbeeldingen |
 | `static/assets/` | Meegeleverde scène-illustraties (SVG) |
