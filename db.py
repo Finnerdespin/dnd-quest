@@ -41,6 +41,30 @@ def _postgres_url(url: str) -> str:
     return f"{url}{separator}sslmode=require"
 
 
+def _postgres_connect_kwargs(url: str) -> dict:
+    """Zet een Postgres-URL om naar expliciete connectie-parameters.
+
+    Zo gaat de verbinding via libpq-keyword's lopen in plaats van een
+    conninfo-string; dat is robuuster tegen afwijkingen in de URI-syntax.
+    """
+    from urllib.parse import parse_qs, unquote, urlsplit
+
+    parts = urlsplit(_postgres_url(url))
+    kwargs: dict = {
+        "host": parts.hostname or "localhost",
+        "port": int(parts.port or 5432),
+        "user": unquote(parts.username or "postgres"),
+        "password": unquote(parts.password or ""),
+        "dbname": parts.path.lstrip("/") or "postgres",
+        "sslmode": "require",
+        "connect_timeout": 10,
+    }
+    query = parse_qs(parts.query)
+    if "sslmode" in query:
+        kwargs["sslmode"] = query["sslmode"][-1]
+    return kwargs
+
+
 def _connect_postgres():
     try:
         import psycopg
@@ -50,12 +74,12 @@ def _connect_postgres():
             "psycopg ontbreekt. Installeer met: pip install 'psycopg[binary]'"
         ) from exc
 
-    url = _postgres_url(DATABASE_URL)
-    kwargs = {"row_factory": dict_row}
-    # De transaction pooler (poort 6543) ondersteunt geen prepared statements.
-    if ":6543" in url:
-        kwargs["prepare_threshold"] = None
-    return _PgConnection(psycopg.connect(url, **kwargs))
+    connect_kwargs = _postgres_connect_kwargs(DATABASE_URL)
+    connect_kwargs["row_factory"] = dict_row
+    if ":6543" in _postgres_url(DATABASE_URL):
+        # De transaction pooler (poort 6543) ondersteunt geen prepared statements.
+        connect_kwargs["prepare_threshold"] = None
+    return _PgConnection(psycopg.connect(**connect_kwargs))
 
 
 class _PgCursor:
